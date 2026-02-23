@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: devops-app-22
+spec:
+  selector:
+    app: devops-app-22  # Match pods with this label
+  ports:
+    - protocol: TCP
+      port: 8085  # The port that will be exposed inside the Kubernetes cluster
+      targetPort: 8085  # The port inside the container
+      nodePort: 30001  # You can choose any valid port in the 30000-32767 range
+  type: NodePort

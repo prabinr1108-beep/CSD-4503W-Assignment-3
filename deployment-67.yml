@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devops-app-22
+spec:
+  replicas: 3  # Create 3 replicas
+  selector:
+    matchLabels:
+      app: devops-app-22  # Label selector
+  template:
+    metadata:
+      labels:
+        app: devops-app-22  # Label for pods
+    spec:
+      containers:
+      - name: devops-app-22
+        image: prabinr1108/devops-app-22:v1  # Your Docker Hub image here
+        ports:
+        - containerPort: 8085  # The port inside the container
